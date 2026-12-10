@@ -1,0 +1,566 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Believer's Bag</title>
+<meta name="claude:search" content="Arabic and English prayer times page for Bahrain called Haqibat Al-Mu'min (Believer's Bag). Shows the next adhan with a live countdown in a rounded card, and a larger card listing Fajr, Sunrise, Dhuhr, Asr, Maghrib, Isha and Qiyam. Deep green and brass design with a geometric star motif. Also known as a salah timetable or Muslim daily companion. When a prayer time arrives it opens a full-screen "time to pray" alert and can play an adhan recording.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Reem+Kufi:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+  /* Layout: single centered column. Hero card (next adhan) over one large timetable card. */
+  :root {
+    --bg: #E9F0ED;
+    --surface: #FBFDFC;
+    --surface-2: #EEF4F1;
+    --ink: #10302B;
+    --ink-soft: #4C6963;
+    --line: #D3E0DB;
+    --accent: #0F6B5A;
+    --gold: #A97A2B;
+    --hero-1: #0D3B34;
+    --hero-2: #145246;
+    --hero-ink: #F3EBD8;
+    --hero-gold: #E3BF7A;
+    --hero-soft: #A9C9BF;
+    --font-display: "Reem Kufi", "IBM Plex Sans Arabic", Tahoma, sans-serif;
+    --font-body: "IBM Plex Sans Arabic", Tahoma, "Segoe UI", sans-serif;
+    --font-latin: "Inter", "Segoe UI", system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0A1816; --surface: #112624; --surface-2: #17322F; --ink: #E7F0EC; --ink-soft: #98B4AC;
+      --line: #234440; --accent: #4FC3A6; --gold: #E3BF7A;
+      --hero-1: #0F3A33; --hero-2: #17594C;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0A1816; --surface: #112624; --surface-2: #17322F; --ink: #E7F0EC; --ink-soft: #98B4AC;
+    --line: #234440; --accent: #4FC3A6; --gold: #E3BF7A;
+    --hero-1: #0F3A33; --hero-2: #17594C;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    padding-block: 28px 40px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  .wrap { max-width: 620px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+  .num { font-family: var(--font-latin); font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
+
+  /* Header */
+  header { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .mark { width: 44px; height: 44px; color: var(--gold); }
+  h1 { font-family: var(--font-display); font-weight: 700; font-size: 2.2rem; line-height: 1.25; margin: 6px 0 0; text-wrap: balance; }
+  .en-name { font-family: var(--font-latin); font-size: 0.8rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-soft); }
+
+  /* Next adhan card */
+  .hero {
+    position: relative; overflow: hidden;
+    background: linear-gradient(160deg, var(--hero-1), var(--hero-2));
+    color: var(--hero-ink);
+    border-radius: 32px;
+    padding: 30px 24px 26px;
+    text-align: center;
+    box-shadow: 0 18px 40px -22px rgba(6, 40, 34, 0.7);
+  }
+  .hero::before {
+    content: ""; position: absolute; inset: 0; opacity: 0.09; pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M32 4l6 14 14-6-6 14 14 6-14 6 6 14-14-6-6 14-6-14-14 6 6-14-14-6 14-6-6-14 14 6z' fill='none' stroke='%23F3EBD8' stroke-width='1.4'/%3E%3C/svg%3E");
+    background-size: 64px 64px;
+    -webkit-mask-image: radial-gradient(circle at 50% 45%, transparent 28%, #000 85%);
+    mask-image: radial-gradient(circle at 50% 45%, transparent 28%, #000 85%);
+  }
+  .hero > * { position: relative; }
+  .eyebrow { display: flex; justify-content: center; gap: 10px; align-items: baseline; flex-wrap: wrap; color: var(--hero-soft); font-size: 0.95rem; }
+  .eyebrow .en { font-family: var(--font-latin); font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; }
+  .next-name { font-family: var(--font-display); font-weight: 700; font-size: 3rem; line-height: 1.15; color: var(--hero-gold); margin: 10px 0 0; }
+  .next-name-en { font-family: var(--font-latin); font-size: 0.9rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--hero-soft); }
+  .next-time { font-size: 3.6rem; font-weight: 600; line-height: 1.1; margin-top: 14px; letter-spacing: -0.01em; }
+  .next-time small { font-size: 1.15rem; font-weight: 500; margin-inline-start: 8px; color: var(--hero-soft); letter-spacing: 0; }
+  .countdown {
+    display: inline-flex; align-items: center; gap: 10px; margin-top: 18px;
+    padding: 8px 18px; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.09); border: 1px solid rgba(243, 235, 216, 0.18);
+    font-size: 0.95rem; color: var(--hero-ink);
+  }
+  .countdown .num { font-size: 1.15rem; font-weight: 500; color: var(--hero-gold); }
+  .hero-foot { margin-top: 18px; font-size: 0.85rem; color: var(--hero-soft); display: flex; flex-direction: column; gap: 2px; }
+
+  /* Timetable card */
+  .board { background: var(--surface); border: 1px solid var(--line); border-radius: 28px; padding: 22px 18px 14px; }
+  .board-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; padding: 0 6px 14px; }
+  .board-head h2 { font-family: var(--font-display); font-weight: 600; font-size: 1.4rem; margin: 0; }
+  .board-head .en { font-family: var(--font-latin); font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-soft); }
+  .rows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .row {
+    display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; gap: 14px;
+    padding: 12px 14px; border-radius: 18px; border: 1px solid transparent;
+  }
+  .row .ico { width: 44px; height: 44px; border-radius: 14px; background: var(--surface-2); color: var(--accent); display: grid; place-items: center; }
+  .row .ico svg { width: 26px; height: 26px; }
+  .row .names { display: flex; flex-direction: column; min-width: 0; }
+  .row .ar { font-family: var(--font-display); font-weight: 600; font-size: 1.25rem; line-height: 1.3; }
+  .row .en { font-family: var(--font-latin); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); }
+  .row .t { font-size: 1.4rem; font-weight: 600; white-space: nowrap; }
+  .row .t small { font-family: var(--font-body); font-size: 0.8rem; font-weight: 500; color: var(--ink-soft); margin-inline-start: 5px; }
+  .row.minor .ar { font-size: 1.1rem; font-weight: 500; }
+  .row.minor .t { font-size: 1.15rem; font-weight: 500; color: var(--ink-soft); }
+  .row.minor { margin-top: 4px; border-top: 1px dashed var(--line); border-radius: 0 0 18px 18px; padding-top: 16px; }
+  .row.next { background: var(--surface-2); border-color: var(--accent); }
+  .row.next .ico { background: var(--accent); color: var(--surface); }
+  .tag { display: none; font-size: 0.7rem; font-weight: 600; color: var(--accent); }
+  .row.next .tag { display: inline; margin-inline-start: 8px; }
+
+  footer { text-align: center; font-size: 0.82rem; color: var(--ink-soft); display: flex; flex-direction: column; gap: 4px; padding: 0 8px; }
+  footer a { color: var(--accent); text-underline-offset: 3px; }
+  footer .en { font-family: var(--font-latin); font-size: 0.75rem; }
+
+  @media (max-width: 420px) {
+    h1 { font-size: 1.9rem; }
+    .next-name { font-size: 2.5rem; }
+    .next-time { font-size: 3rem; }
+    .row { gap: 10px; padding: 10px 10px; grid-template-columns: 40px minmax(0, 1fr) auto; }
+    .row .ico { width: 40px; height: 40px; }
+    .row .t { font-size: 1.2rem; }
+  }
+  /* Sound card */
+  .sound { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 16px 18px; }
+  .sound-text { display: flex; flex-direction: column; gap: 2px; flex: 1 1 230px; min-width: 0; }
+  .sound-text strong { font-family: var(--font-display); font-weight: 600; font-size: 1.1rem; }
+  .sound-text span { font-size: 0.85rem; color: var(--ink-soft); }
+  .sound-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn { font: inherit; font-size: 0.95rem; font-weight: 500; padding: 10px 20px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); cursor: pointer; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+  .btn.primary.on { background: transparent; color: var(--accent); }
+  .btn.gold { background: var(--hero-gold); border-color: var(--hero-gold); color: var(--hero-1); font-weight: 600; }
+  .btn.ghost { background: transparent; border-color: rgba(243, 235, 216, 0.4); color: var(--hero-ink); }
+  .btn.big { font-size: 1.15rem; padding: 14px 32px; }
+  a.btn { display: inline-block; text-decoration: none; text-align: center; }
+
+  /* Full-screen adhan alert */
+  .adhan {
+    position: fixed; inset: 0; z-index: 100; overflow: auto;
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    background: radial-gradient(circle at 50% 28%, var(--hero-2), var(--hero-1) 72%);
+    color: var(--hero-ink);
+    padding-block: calc(28px + env(safe-area-inset-top, 0px)) calc(28px + env(safe-area-inset-bottom, 0px));
+    padding-left: max(20px, env(safe-area-inset-left, 0px));
+    padding-right: max(20px, env(safe-area-inset-right, 0px));
+    animation: adhanIn 0.6s ease both;
+  }
+  .adhan::before {
+    content: ""; position: absolute; inset: 0; opacity: 0.07; pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M32 4l6 14 14-6-6 14 14 6-14 6 6 14-14-6-6 14-6-14-14 6 6-14-14-6 14-6-6-14 14 6z' fill='none' stroke='%23F3EBD8' stroke-width='1.4'/%3E%3C/svg%3E");
+    background-size: 64px 64px;
+  }
+  .adhan-inner { position: relative; width: 100%; max-width: 640px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .emblem { position: relative; width: 132px; height: 132px; display: grid; place-items: center; color: var(--hero-gold); margin-bottom: 8px; }
+  .emblem svg { width: 96px; height: 96px; position: relative; }
+  .emblem::before, .emblem::after { content: ""; position: absolute; inset: 14px; border-radius: 50%; border: 2px solid var(--hero-gold); opacity: 0; animation: ring 2.8s ease-out infinite; }
+  .emblem::after { animation-delay: 1.4s; }
+  .a-test { font-size: 0.8rem; padding: 2px 14px; border-radius: 999px; border: 1px dashed var(--hero-soft); color: var(--hero-soft); }
+  .adhan h2 { font-family: var(--font-display); font-weight: 700; font-size: clamp(2.8rem, 12vw, 5.2rem); line-height: 1.2; color: var(--hero-gold); margin: 4px 0 0; text-wrap: balance; }
+  .a-en { font-family: var(--font-latin); font-size: 0.85rem; letter-spacing: 0.26em; text-transform: uppercase; color: var(--hero-soft); }
+  .a-prayer { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.8rem, 7vw, 2.6rem); margin: 18px 0 0; }
+  .a-time { font-size: 1.5rem; font-weight: 500; color: var(--hero-soft); }
+  .a-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 26px; }
+  .a-dua { margin: 30px 0 0; max-width: 32em; font-size: 1.05rem; line-height: 2; color: var(--hero-soft); }
+  .a-dua small { display: block; font-size: 0.78rem; letter-spacing: 0.04em; margin-bottom: 4px; opacity: 0.85; }
+  @keyframes adhanIn { from { opacity: 0; transform: scale(1.02); } to { opacity: 1; transform: none; } }
+  @keyframes ring { 0% { transform: scale(0.7); opacity: 0.55; } 100% { transform: scale(1.5); opacity: 0; } }
+
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+</style>
+
+<div class="wrap" dir="rtl" lang="ar">
+  <header>
+    <svg class="mark" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+      <path d="M24 3l5.2 12.8L42 10.5 36.8 23.3 45 24l-8.2.7L42 37.5l-12.8-5.3L24 45l-5.2-12.8L6 37.5l5.2-12.8L3 24l8.2-.7L6 10.5l12.8 5.3z"/>
+      <circle cx="24" cy="24" r="5"/>
+    </svg>
+    <h1>حقيبة المؤمن</h1>
+    <span class="en-name">Believer's Bag</span>
+  </header>
+
+  <section class="hero" aria-live="polite">
+    <div class="eyebrow"><span>الأذان القادم في البحرين</span><span class="en">Next adhan · Bahrain</span></div>
+    <div class="next-name" id="nName">الفجر</div>
+    <div class="next-name-en" id="nNameEn">Fajr</div>
+    <div class="next-time num" id="nTime">4:50<small>ص</small></div>
+    <div class="countdown"><span>يتبقى</span><span class="num" id="nCount">--:--:--</span></div>
+    <div class="hero-foot">
+      <span id="dGreg" class="num"></span>
+      <span id="dHijri"></span>
+    </div>
+  </section>
+
+  <section class="sound" aria-label="صوت الأذان">
+    <div class="sound-text">
+      <strong id="sState">الأذان الصوتي غير مفعّل</strong>
+      <span id="sHint">اضغط تفعيل الصوت مرة واحدة بعد فتح الصفحة وأبقها مفتوحة. المتصفح لا يشغّل الصوت دون ضغطة منك.</span>
+    </div>
+    <div class="sound-actions">
+      <button type="button" class="btn primary" id="btnEnable">تفعيل الصوت</button>
+      <button type="button" class="btn" id="btnTest">تجربة الأذان</button>
+    </div>
+  </section>
+
+  <section class="board" aria-labelledby="boardTitle">
+    <div class="board-head">
+      <h2 id="boardTitle">مواعيد الصلاة اليوم</h2>
+      <span class="en">Today's prayer times · Manama</span>
+    </div>
+    <ul class="rows" id="rows">
+      <li class="row" data-min="290" data-ar="الفجر" data-en="Fajr" data-t="4:50" data-p="ص">
+        <span class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 24h24M10 24a6 6 0 0112 0M16 8v4M7 14l2.5 2.5M25 14l-2.5 2.5"/></svg></span>
+        <span class="names"><span class="ar">الفجر<span class="tag">القادمة</span></span><span class="en">Fajr</span></span>
+        <span class="t num">4:50<small>ص</small></span>
+      </li>
+      <li class="row" data-min="692" data-ar="الظهر" data-en="Dhuhr" data-t="11:32" data-p="ص">
+        <span class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="16" cy="16" r="5"/><path d="M16 3v4M16 25v4M3 16h4M25 16h4M7 7l2.8 2.8M22.2 22.2L25 25M7 25l2.8-2.8M22.2 9.8L25 7"/></svg></span>
+        <span class="names"><span class="ar">الظهر<span class="tag">القادمة</span></span><span class="en">Dhuhr</span></span>
+        <span class="t num">11:32<small>ص</small></span>
+      </li>
+      <li class="row" data-min="867" data-ar="العصر" data-en="Asr" data-t="2:27" data-p="م">
+        <span class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 26h24"/><circle cx="19" cy="14" r="5"/><path d="M19 4v2.5M28 14h-2.5M25.4 7.6l-1.8 1.8M10.6 7.6l1.8 1.8"/></svg></span>
+        <span class="names"><span class="ar">العصر<span class="tag">القادمة</span></span><span class="en">Asr</span></span>
+        <span class="t num">2:27<small>م</small></span>
+      </li>
+      <li class="row" data-min="1008" data-ar="المغرب" data-en="Maghrib" data-t="4:48" data-p="م">
+        <span class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 22h24M9 22a7 7 0 0114 0M16 10v-3M16 7l-2 2M16 7l2 2M5 28h22"/></svg></span>
+        <span class="names"><span class="ar">المغرب<span class="tag">القادمة</span></span><span class="en">Maghrib</span></span>
+        <span class="t num">4:48<small>م</small></span>
+      </li>
+      <li class="row" data-min="1097" data-ar="العشاء" data-en="Isha" data-t="6:17" data-p="م">
+        <span class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 5a11 11 0 100 22 9 9 0 01-7-9 9 9 0 017-13z"/></svg></span>
+        <span class="names"><span class="ar">العشاء<span class="tag">القادمة</span></span><span class="en">Isha</span></span>
+        <span class="t num">6:17<small>م</small></span>
+      </li>
+      <li class="row minor" data-key="sunrise">
+        <span class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 22h24M9 22a7 7 0 0114 0M16 10V6M10 12l-2-2M22 12l2-2"/></svg></span>
+        <span class="names"><span class="ar">الشروق</span><span class="en">Sunrise</span></span>
+        <span class="t num">6:14<small>ص</small></span>
+      </li>
+      <li class="row minor" data-key="qiyam" style="margin-top:0;border-top:0;padding-top:12px">
+        <span class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M19 6a10 10 0 100 20 8 8 0 01-6-8 8 8 0 016-12z"/><path d="M25 8l.9 2.1L28 11l-2.1.9L25 14l-.9-2.1L22 11l2.1-.9z"/></svg></span>
+        <span class="names"><span class="ar">قيام الليل</span><span class="en">Qiyam</span></span>
+        <span class="t num">12:49<small>ص</small></span>
+      </li>
+    </ul>
+  </section>
+
+  <section class="sound" aria-label="بوت الديسكورد">
+    <div class="sound-text">
+      <strong>بوت الديسكورد</strong>
+      <span>أضف البوت إلى سيرفرك على ديسكورد. <span class="en" dir="ltr" style="font-family:var(--font-latin)">Add the Discord bot to your server.</span></span>
+    </div>
+    <div class="sound-actions">
+      <a class="btn primary" href="https://discord.com/oauth2/authorize?client_id=1580548579330891942&amp;permissions=8&amp;integration_type=0&amp;scope=bot" target="_blank" rel="noopener">إضافة بوت الديسكورد</a>
+    </div>
+  </section>
+
+  <footer>
+    <span id="fAr">الأوقات المعروضة ليوم 10 ديسمبر 2026 من <a href="https://www.islamicfinder.org/ar/world/bahrain/" target="_blank" rel="noopener">الباحث الإسلامي</a>. تعذّر تحميل الحساب التلقائي.</span>
+    <span class="en" id="fEn" dir="ltr">Times shown are for 10 Dec 2026 from IslamicFinder. Automatic daily calculation did not load.</span>
+  </footer>
+
+  <div class="adhan" id="adhan" role="alertdialog" aria-modal="true" aria-labelledby="aTitle" hidden>
+    <div class="adhan-inner">
+      <div class="emblem" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+          <path d="M24 3l5.2 12.8L42 10.5 36.8 23.3 45 24l-8.2.7L42 37.5l-12.8-5.3L24 45l-5.2-12.8L6 37.5l5.2-12.8L3 24l8.2-.7L6 10.5l12.8 5.3z"/>
+          <circle cx="24" cy="24" r="5"/>
+        </svg>
+      </div>
+      <span class="a-test" id="aTest" hidden>تجربة</span>
+      <h2 id="aTitle">حان موعد الصلاة</h2>
+      <span class="a-en">It's time to pray</span>
+      <p class="a-prayer" id="aPrayer">صلاة الظهر</p>
+      <div class="a-time num" id="aTime">11:32 ص</div>
+      <div class="a-actions">
+        <button type="button" class="btn gold big" id="aToggle">تشغيل الأذان</button>
+        <button type="button" class="btn ghost big" id="aClose">إغلاق</button>
+      </div>
+      <p class="a-dua"><small>الدعاء بعد الأذان</small>اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ، وَالصَّلَاةِ الْقَائِمَةِ، آتِ مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ، وَابْعَثْهُ مَقَامًا مَحْمُودًا الَّذِي وَعَدْتَهُ</p>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/adhan@4.4.3/lib/bundles/adhan.umd.min.js"></script>
+<script>
+/* Daily prayer times for Manama, Umm al-Qura method. Rewrites the timetable rows in place, then again after midnight. */
+(function () {
+  var TZ = "Asia/Bahrain", LAT = 26.2235, LON = 50.5876;
+  var lib = window.adhan;
+  if (!lib) return;
+  /*COMPUTE-START*/
+  function bahrainParts(d) {
+    var o = {};
+    new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" }).formatToParts(d).forEach(function (x) { o[x.type] = x.value; });
+    return o;
+  }
+  /* IslamicFinder shows sunrise rounded down and every other time rounded up to the minute */
+  function minutesOf(d, mode) {
+    var o = bahrainParts(d);
+    var s = (+o.hour) * 3600 + (+o.minute) * 60 + (+o.second);
+    return (mode === "floor" ? Math.floor(s / 60) : Math.ceil(s / 60)) % 1440;
+  }
+  function label(min) {
+    var h = Math.floor(min / 60), m = min % 60;
+    return { t: (h % 12 || 12) + ":" + (m < 10 ? "0" : "") + m, p: h >= 12 ? "م" : "ص" };
+  }
+  function compute(o) {
+    var y = +o.year, mo = +o.month, d = +o.day;
+    var p = lib.CalculationMethod.UmmAlQura();
+    p.madhab = lib.Madhab.Shafi;
+    p.rounding = lib.Rounding.None;
+    p.adjustments.dhuhr = 1;
+    p.adjustments.maghrib = 1;
+    var hijriMonth = +new Intl.DateTimeFormat("en-u-ca-islamic-umalqura", { timeZone: TZ, month: "numeric" }).format(new Date(Date.UTC(y, mo - 1, d, 9)));
+    if (hijriMonth === 9) p.ishaInterval = 120; /* Ramadan: Isha 120 min after Maghrib */
+    var t = new lib.PrayerTimes(new lib.Coordinates(LAT, LON), new Date(y, mo - 1, d), p);
+    var s = new lib.SunnahTimes(t);
+    return {
+      Fajr: minutesOf(t.fajr), sunrise: minutesOf(t.sunrise, "floor"), Dhuhr: minutesOf(t.dhuhr),
+      Asr: minutesOf(t.asr), Maghrib: minutesOf(t.maghrib), Isha: minutesOf(t.isha),
+      qiyam: minutesOf(s.lastThirdOfTheNight)
+    };
+  }
+  /*COMPUTE-END*/
+
+  function render(m) {
+    [].slice.call(document.querySelectorAll("#rows .row")).forEach(function (r) {
+      var key = r.dataset.en || r.dataset.key;
+      if (!(key in m)) return;
+      var l = label(m[key]);
+      if (r.dataset.min !== undefined) { r.dataset.min = String(m[key]); r.dataset.t = l.t; r.dataset.p = l.p; }
+      r.querySelector(".t").innerHTML = l.t + "<small>" + l.p + "</small>";
+    });
+  }
+
+  var last = "";
+  function refresh() {
+    var o = bahrainParts(new Date());
+    var key = o.year + "-" + o.month + "-" + o.day;
+    if (key === last) return;
+    try {
+      render(compute(o));
+      last = key;
+      document.getElementById("fAr").innerHTML = 'تُحسب الأوقات تلقائياً لكل يوم للمنامة بطريقة أم القرى، وتتطابق مع <a href="https://www.islamicfinder.org/ar/world/bahrain/" target="_blank" rel="noopener">الباحث الإسلامي</a> ليوم 10 ديسمبر 2026. قد يظهر فرق دقيقة في أيام أخرى.';
+      document.getElementById("fEn").textContent = "Calculated daily for Manama (Umm al-Qura method). Matches IslamicFinder for 10 Dec 2026; other days can differ by a minute.";
+    } catch (e) {}
+  }
+  refresh();
+  setInterval(refresh, 30000);
+  document.addEventListener("visibilitychange", refresh);
+})();
+</script>
+
+<script>
+(function () {
+  var TZ = "Asia/Bahrain";
+  var rows = Array.prototype.slice.call(document.querySelectorAll("#rows .row[data-min]"));
+  var prayers = rows.map(function (r) {
+    return { el: r, min: +r.dataset.min, ar: r.dataset.ar, en: r.dataset.en, t: r.dataset.t, p: r.dataset.p };
+  });
+
+  function nowInBahrain() {
+    var parts = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" }).formatToParts(new Date());
+    var o = {};
+    parts.forEach(function (x) { o[x.type] = +x.value; });
+    return o.hour * 3600 + o.minute * 60 + o.second;
+  }
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+
+  function tick() {
+    setDates();
+    prayers.forEach(function (p) { var d = p.el.dataset; p.min = +d.min; p.t = d.t; p.p = d.p; });
+    var secs = nowInBahrain();
+    var next = null, wrap = false;
+    for (var i = 0; i < prayers.length; i++) {
+      if (prayers[i].min * 60 > secs) { next = prayers[i]; break; }
+    }
+    if (!next) { next = prayers[0]; wrap = true; }
+    var target = next.min * 60 + (wrap ? 86400 : 0);
+    var diff = Math.max(0, target - secs);
+    document.getElementById("nName").textContent = next.ar;
+    document.getElementById("nNameEn").textContent = next.en;
+    document.getElementById("nTime").innerHTML = next.t + "<small>" + next.p + "</small>";
+    document.getElementById("nCount").textContent = pad(Math.floor(diff / 3600)) + ":" + pad(Math.floor((diff % 3600) / 60)) + ":" + pad(diff % 60);
+    prayers.forEach(function (p) { p.el.classList.toggle("next", p === next); });
+  }
+
+  var shownDay = "";
+  function setDates() {
+    try {
+      var d = new Date();
+      var day = new Intl.DateTimeFormat("en-CA", { timeZone: TZ }).format(d);
+      if (day === shownDay) return;
+      shownDay = day;
+      document.getElementById("dGreg").textContent = new Intl.DateTimeFormat("ar-BH-u-nu-latn-ca-gregory", { timeZone: TZ, weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(d);
+      document.getElementById("dHijri").textContent = new Intl.DateTimeFormat("ar-BH-u-nu-latn-ca-islamic-umalqura", { timeZone: TZ, day: "numeric", month: "long", year: "numeric" }).format(d);
+    } catch (e) {}
+  }
+
+  tick();
+  setInterval(tick, 1000);
+})();
+</script>
+
+<script>
+/* Adhan alert: full-screen "time to pray" screen plus adhan audio at each prayer time. */
+(function () {
+  var TZ = "Asia/Bahrain";
+  var FILES = { std: "adhan-alafasy.mp3", fajr: "adhan-fajr.mp3" };
+  var audio = { std: new Audio(), fajr: new Audio() };
+  var loaded = { std: false, fajr: false };
+  function readPrayers() {
+    return [].slice.call(document.querySelectorAll("#rows .row[data-min]")).map(function (r) {
+      return { min: +r.dataset.min, ar: r.dataset.ar, en: r.dataset.en, t: r.dataset.t, p: r.dataset.p };
+    });
+  }
+  var prayers = readPrayers();
+  var $ = function (id) { return document.getElementById(id); };
+  var overlay = $("adhan"), toggle = $("aToggle"), btnEnable = $("btnEnable");
+  var enabled = false, current = null, closeTimer = null, fired = {};
+
+  function keyOf(p) { return p && p.en === "Fajr" ? "fajr" : "std"; }
+
+  function bahrainNow() {
+    var parts = new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" }).formatToParts(new Date());
+    var o = {};
+    parts.forEach(function (x) { o[x.type] = x.value; });
+    return { date: o.year + "-" + o.month + "-" + o.day, secs: (+o.hour) * 3600 + (+o.minute) * 60 + (+o.second) };
+  }
+
+  function ensureLoaded() {
+    Object.keys(FILES).forEach(function (k) {
+      if (loaded[k]) return;
+      loaded[k] = true;
+      var a = audio[k];
+      a.preload = "auto";
+      a.addEventListener("error", function onErr() {
+        a.removeEventListener("error", onErr);
+        fetch(FILES[k]).then(function (r) { return r.blob(); }).then(function (b) { a.src = URL.createObjectURL(b); }).catch(function () {});
+      });
+      ["play", "pause", "ended"].forEach(function (ev) { a.addEventListener(ev, updateToggle); });
+      a.src = FILES[k];
+    });
+  }
+
+  function prime() {
+    Object.keys(audio).forEach(function (k) {
+      var a = audio[k];
+      a.muted = true;
+      var pr = a.play();
+      var done = function () { a.muted = false; };
+      if (pr && pr.then) {
+        pr.then(function () { a.pause(); try { a.currentTime = 0; } catch (e) {} done(); }).catch(done);
+      } else { done(); }
+    });
+  }
+
+  function stopAll() {
+    Object.keys(audio).forEach(function (k) { audio[k].pause(); });
+  }
+
+  function play(k) {
+    stopAll();
+    var a = audio[k];
+    a.muted = false;
+    try { a.currentTime = 0; } catch (e) {}
+    var pr = a.play();
+    if (pr && pr.catch) pr.catch(updateToggle);
+  }
+
+  function isPlaying() {
+    var a = audio[keyOf(current)];
+    return loaded[keyOf(current)] && !a.paused && !a.ended;
+  }
+
+  function updateToggle() {
+    toggle.textContent = isPlaying() ? "إيقاف الأذان" : (enabled ? "تشغيل الأذان" : "تفعيل الصوت وتشغيل الأذان");
+  }
+
+  function syncCard() {
+    btnEnable.textContent = enabled ? "إيقاف الصوت" : "تفعيل الصوت";
+    btnEnable.classList.toggle("on", enabled);
+    $("sState").textContent = enabled ? "الأذان الصوتي مفعّل" : "الأذان الصوتي غير مفعّل";
+    $("sHint").textContent = enabled
+      ? "سيعمل الأذان تلقائياً عند دخول كل وقت. أبقِ هذه الصفحة مفتوحة."
+      : "اضغط تفعيل الصوت مرة واحدة بعد فتح الصفحة وأبقها مفتوحة. المتصفح لا يشغّل الصوت دون ضغطة منك.";
+  }
+
+  function show(p, isTest) {
+    current = p;
+    $("aPrayer").textContent = "صلاة " + p.ar;
+    $("aTime").textContent = p.t + " " + p.p;
+    $("aTest").hidden = !isTest;
+    overlay.hidden = false;
+    document.body.style.overflow = "hidden";
+    if (enabled) play(keyOf(p));
+    updateToggle();
+    toggle.focus();
+    clearTimeout(closeTimer);
+    closeTimer = setTimeout(close, 10 * 60 * 1000);
+  }
+
+  function close() {
+    stopAll();
+    overlay.hidden = true;
+    document.body.style.overflow = "";
+    clearTimeout(closeTimer);
+  }
+
+  function nextPrayer() {
+    prayers = readPrayers();
+    var s = bahrainNow().secs;
+    for (var i = 0; i < prayers.length; i++) { if (prayers[i].min * 60 > s) return prayers[i]; }
+    return prayers[0];
+  }
+
+  function check() {
+    prayers = readPrayers();
+    var n = bahrainNow();
+    prayers.forEach(function (p) {
+      var start = p.min * 60, key = n.date + p.en;
+      /* 2-minute window so a throttled background tab still catches the time */
+      if (n.secs >= start && n.secs < start + 120 && !fired[key]) {
+        fired[key] = true;
+        show(p, false);
+      }
+    });
+  }
+
+  btnEnable.addEventListener("click", function () {
+    if (enabled) { enabled = false; stopAll(); }
+    else { ensureLoaded(); prime(); enabled = true; }
+    syncCard(); updateToggle();
+  });
+  $("btnTest").addEventListener("click", function () {
+    ensureLoaded(); enabled = true; syncCard();
+    show(nextPrayer(), true);
+  });
+  toggle.addEventListener("click", function () {
+    if (isPlaying()) { stopAll(); updateToggle(); return; }
+    ensureLoaded(); enabled = true; syncCard();
+    play(keyOf(current));
+  });
+  $("aClose").addEventListener("click", close);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !overlay.hidden) close(); });
+  document.addEventListener("visibilitychange", check);
+
+  check();
+  setInterval(check, 1000);
+})();
+</script>
+
+</body></html>
